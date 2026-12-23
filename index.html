@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090817">
+  <title>Raima — Chapter 15</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="nebula nebula-one"></div>
+    <div class="nebula nebula-two"></div>
+    <canvas id="starfield"></canvas>
+  </div>
+
+  <button class="sound-toggle" id="soundToggle" type="button" aria-label="Turn music on" aria-pressed="false">
+    <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="sound-label">Music <b>Off</b></span>
+  </button>
+  <button class="replay-button" id="replayButton" type="button" aria-label="Replay experience">Replay <span>↺</span></button>
+
+  <nav class="scene-nav" aria-label="Experience chapters">
+    <button class="nav-dot active" data-target="0" aria-label="Invitation"></button>
+    <button class="nav-dot" data-target="1" aria-label="Her universe"></button>
+    <button class="nav-dot" data-target="2" aria-label="Chapter fifteen"></button>
+    <button class="nav-dot" data-target="3" aria-label="Letter"></button>
+    <button class="nav-dot" data-target="4" aria-label="Joy machine"></button>
+    <button class="nav-dot" data-target="5" aria-label="Make a wish"></button>
+    <button class="nav-dot" data-target="6" aria-label="Postcard"></button>
+    <button class="nav-dot" data-target="7" aria-label="Final reveal"></button>
+  </nav>
+
+  <main id="experience">
+    <section class="scene invitation active" data-scene="0" aria-labelledby="invitation-title">
+      <div class="scene-inner invitation-inner">
+        <p class="eyebrow reveal-line">A small message from the universe</p>
+        <h1 id="invitation-title" class="invitation-copy">
+          <span class="reveal-line">Somewhere in this universe,</span>
+          <span class="reveal-line">someone deserves a little magic...</span>
+        </h1>
+        <p class="invitation-punch reveal-line">And today, that someone is <em>YOU.</em></p>
+
+        <div class="envelope-wrap reveal-line">
+          <button class="envelope" id="envelope" type="button" aria-label="Open invitation envelope">
+            <span class="envelope-shadow"></span>
+            <span class="envelope-back"></span>
+            <span class="letter-peek">
+              <span class="letter-mark">R</span>
+            </span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-front"></span>
+            <span class="wax-seal"><span>15</span></span>
+          </button>
+          <button class="gold-button" id="unlockButton" type="button">
+            <span>Unlock your surprise</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene universe" data-scene="1" aria-labelledby="universe-title">
+      <div class="galaxy" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="moon">
+          <span class="moon-glow"></span>
+          <span class="crater crater-a"></span>
+          <span class="crater crater-b"></span>
+        </div>
+        <div class="planet planet-one"></div>
+        <div class="planet planet-two"></div>
+        <div class="butterfly butterfly-a"><span></span><span></span></div>
+        <div class="butterfly butterfly-b"><span></span><span></span></div>
+      </div>
+      <div class="scene-inner universe-inner">
+        <p class="eyebrow universe-kicker" id="universe-title">The universe made a wish...</p>
+        <h2 class="wish-name">And it was you,<br><em>Raima.</em></h2>
+        <div class="birthday-reveal">
+          <span>Happy</span>
+          <strong>15th</strong>
+          <span>Birthday!</span>
+        </div>
+        <button class="text-button" data-next="2" type="button">Turn to Chapter Fifteen <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="scene chapter" data-scene="2" aria-labelledby="chapter-title">
+      <div class="scene-inner chapter-inner">
+        <p class="eyebrow">Chapter Fifteen</p>
+        <h2 id="chapter-title" class="sr-only">Raima Chapter Fifteen</h2>
+        <div class="book-stage">
+          <button class="book" id="book" type="button" aria-label="Open the chapter fifteen book" aria-expanded="false">
+            <div class="book-cover">
+              <div class="cover-stars" aria-hidden="true"></div>
+              <div class="cover-border">
+                <span class="cover-kicker">A new beginning</span>
+                <strong>Raima</strong>
+                <span class="cover-chapter">Chapter <b>15</b></span>
+              </div>
+            </div>
+            <div class="book-pages">
+              <div class="book-page page-left">
+                <div class="page-number">XV</div>
+              </div>
+              <div class="book-page page-right">
+                <p class="book-quote">Fifteen isn't just an age. It's a whole new chapter waiting to be written.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+        <div class="chapter-cards" id="chapterCards">
+          <article>
+            <span class="card-icon">365</span>
+            <h3>new opportunities</h3>
+            <p>A fresh page for every day ahead.</p>
+          </article>
+          <article>
+            <span class="card-icon">∞</span>
+            <h3>reasons to smile</h3>
+            <p>In the small moments and the grand ones.</p>
+          </article>
+          <article>
+            <span class="card-icon">✦</span>
+            <h3>beautiful memories</h3>
+            <p>Waiting quietly around the next corner.</p>
+          </article>
+        </div>
+        <button class="text-button chapter-next" data-next="3" type="button">Read the letter <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="scene letter-scene" data-scene="3" aria-labelledby="letter-title">
+      <div class="distance-line" aria-hidden="true">
+        <span class="distance-dot dot-a"></span>
+        <span class="distance-dot dot-b"></span>
+      </div>
+      <div class="scene-inner letter-inner">
+        <p class="eyebrow">A letter across the distance</p>
+        <div class="letter-paper" id="letterPaper">
+          <div class="letter-fold" aria-hidden="true"></div>
+          <h2 id="letter-title">Dear Raima,</h2>
+          <div class="handwritten-letter">
+            <p>If the world were a little smaller, perhaps birthday wishes wouldn't have to travel across countries.</p>
+            <p>But here's one that crossed the distance just to reach you.</p>
+            <p>Today, you turn 15. A new chapter, a new collection of memories, and so many possibilities ahead.</p>
+            <p>I hope you never lose the little things that make you <em>YOU</em>. I hope you find happiness in unexpected places, courage when things get difficult, and people who appreciate the person you are.</p>
+            <p>And whenever life feels ordinary, remember that there's still so much magic waiting to be discovered.</p>
+            <p>Happy birthday, Raima.</p>
+            <p>Here's to your chapter fifteen. Make it unforgettable.</p>
+          </div>
+          <span class="pen" id="pen" aria-hidden="true"></span>
+          <div class="letter-signature">With a little starlight</div>
+        </div>
+        <button class="text-button letter-next" data-next="4" type="button">Find a little happiness <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="scene joy" data-scene="4" aria-labelledby="joy-title">
+      <div class="joy-orb" aria-hidden="true"><span></span></div>
+      <div class="scene-inner joy-inner">
+        <p class="eyebrow">The little joy machine</p>
+        <h2 id="joy-title">One tiny spark,<br><em>just for you.</em></h2>
+        <button class="wish-machine" id="wishMachine" type="button">
+          <span class="machine-rings" aria-hidden="true"></span>
+          <span class="machine-copy">Press for a little happiness</span>
+        </button>
+        <div class="wish-result" id="wishResult" aria-live="polite">
+          <span class="result-spark">✦</span>
+          <p id="wishText">Your next little dose of joy is waiting.</p>
+        </div>
+        <button class="text-button joy-next" data-next="5" type="button">Make a wish <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="scene cake-scene" data-scene="5" aria-labelledby="cake-title">
+      <div class="cake-sky" aria-hidden="true"></div>
+      <div class="scene-inner cake-inner">
+        <p class="eyebrow">Make a wish</p>
+        <h2 id="cake-title">Close your eyes.</h2>
+        <div class="cake-wrap" id="cakeWrap">
+          <div class="candles" id="candles" aria-label="15 birthday candles"></div>
+          <div class="cake">
+            <div class="cake-top"><span class="icing drip-1"></span><span class="icing drip-2"></span><span class="icing drip-3"></span></div>
+            <div class="cake-tier cake-tier-a"></div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+        <button class="gold-button wish-button" id="wishButton" type="button"><span>Make your wish ✨</span></button>
+        <p class="wish-afterglow" id="wishAfterglow" aria-live="polite">May the wishes you keep in your heart find their way to you.</p>
+        <button class="text-button cake-next" data-next="6" type="button">Send a postcard <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="scene postcard-scene" data-scene="6" aria-labelledby="postcard-title">
+      <div class="scene-inner postcard-inner">
+        <p class="eyebrow">A postcard from miles away</p>
+        <h2 id="postcard-title" class="sr-only">Postcard for Raima</h2>
+        <button class="postcard" id="postcard" type="button" aria-label="Flip postcard" aria-pressed="false">
+          <div class="postcard-face postcard-front">
+            <div class="postcard-art">
+              <div class="maple-sun"></div>
+              <div class="mapleleaf">🍁</div>
+              <div class="postcard-cloud cloud-a"></div>
+              <div class="postcard-cloud cloud-b"></div>
+            </div>
+            <div class="postcard-message">
+              <span>Greetings from</span>
+              <strong>Far, far away</strong>
+              <p>Sending a little happiness all the way to Canada 🇨🇦</p>
+            </div>
+            <div class="stamp">
+              <span>15</span>
+              <i>✦</i>
+            </div>
+          </div>
+          <div class="postcard-face postcard-back">
+            <div class="postcard-lines">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="postmark"><i></i><span>15</span></div>
+            <p>Different countries.<br>Different skies.<br><strong>One birthday worth celebrating.</strong></p>
+            <span class="back-signature">For Raima</span>
+          </div>
+        </button>
+        <p class="flip-hint">Tap to flip the postcard</p>
+        <button class="text-button postcard-next" data-next="7" type="button">Enter the final chapter <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="scene finale" data-scene="7" aria-labelledby="finale-title">
+      <canvas id="heartCanvas" aria-hidden="true"></canvas>
+      <div class="scene-inner finale-inner">
+        <p class="eyebrow finale-eyebrow">The world has 8 billion stories...</p>
+        <h1 id="finale-title">But today, we're<br>celebrating <em>yours.</em></h1>
+        <p class="final-name">Happy 15th Birthday, <strong>Raima.</strong></p>
+        <div class="final-divider"><span></span><i>✦</i><span></span></div>
+        <p class="final-quote">Some people deserve more than a birthday message.<br>They deserve an entire universe.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
